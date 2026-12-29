@@ -24,6 +24,8 @@ func change_state(new_state: GameEnums.GameStateType) -> bool:
 
 ## Valida si una transición entre estados está permitida por la máquina de estados.
 func _is_valid_transition(from: GameEnums.GameStateType, to: GameEnums.GameStateType) -> bool:
+	if from == to:
+		return true
 	match from:
 		GameEnums.GameStateType.MAIN_MENU:
 			return to in [GameEnums.GameStateType.GAME_SETUP, GameEnums.GameStateType.LOADING]

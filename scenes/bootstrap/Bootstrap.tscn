@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://br3gh7nk0n1af"]
+
+[ext_resource type="Script" uid="uid://7bnwf2og2x5e" path="res://scenes/bootstrap/bootstrap.gd" id="1_elbrp"]
+
+[node name="Bootstrap" type="Node" unique_id=1537124958]
+script = ExtResource("1_elbrp")
