@@ -4,7 +4,7 @@
 - [x] **1.1 Estructura y Enumeraciones:** Creación de directorios base y estados globales.
 - [x] **1.2 EventBus Centralizado:** Singleton global (`EventBus` en `res://core/events/event_bus.gd`) registrado y documentado en `docs/modules/M01_3_event_bus.md`.
 - [x] **1.3 Modelos de Datos:** Creación de clases estáticas basadas en `Resource` (`FactionData`, `TerritoryData`, `ScenarioData`, `GameSettings`) con validaciones básicas en `res://data/models/`.
-- [ ] **1.4 GameState:** Estructura para datos dinámicos de partida.
+- [x] **1.4 GameState:** Implementación de la clase `GameState` (`res://core/state/game_state.gd`) para gestionar el estado dinámico y mutable de la partida separándolo de los datos estáticos, con método `reset()`. Documentado en `docs/modules/M01_4_game_state.md`.
 - [ ] **1.5 GameManager:** Controlador de flujo y estados.
 - [ ] **1.6 Bootstrap:** Escena de inicialización técnica.
 - [ ] **1.7 Unit Testing:** Pruebas de validación del núcleo.
