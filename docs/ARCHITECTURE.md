@@ -15,6 +15,7 @@
 
 ## Autoloads Registrados
 - **`EventBus`** (`res://core/events/event_bus.gd`): Singleton global de señales para desacoplar completamente la lógica de negocio de los componentes de UI y sistemas independientes.
+- **`GameManager`** (`res://core/managers/game_manager.gd`): Singleton global coordinador de la máquina de estados global del juego, validación de configuraciones iniciales y flujo de inicio/reinicio/fin de partida.
 
 ## Separación de Responsabilidades
 1. **Datos Estáticos:** Definidos mediante `Resource` (clases .gd que extienden `Resource` y archivos .tres). No se modifican en tiempo de ejecución.

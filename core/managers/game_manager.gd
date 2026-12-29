@@ -1,0 +1,86 @@
+extends Node
+
+## Singleton (Autoload) GameManager
+## Coordina el flujo global del juego, la máquina de estados y la inicialización de partidas.
+
+var game_state: GameState = null
+var current_state: GameEnums.GameStateType = GameEnums.GameStateType.MAIN_MENU
+
+func _ready() -> void:
+	game_state = GameState.new()
+	add_child(game_state)
+	current_state = GameEnums.GameStateType.MAIN_MENU
+
+## Cambia el estado actual del juego validando la transición permitida.
+func change_state(new_state: GameEnums.GameStateType) -> bool:
+	if not _is_valid_transition(current_state, new_state):
+		push_error("GameManager: Transición de estado inválida de %s a %s" % [GameEnums.GameStateType.keys()[current_state], GameEnums.GameStateType.keys()[new_state]])
+		return false
+	
+	current_state = new_state
+	game_state.game_state = current_state
+	EventBus.game_state_changed.emit(current_state)
+	return true
+
+## Valida si una transición entre estados está permitida por la máquina de estados.
+func _is_valid_transition(from: GameEnums.GameStateType, to: GameEnums.GameStateType) -> bool:
+	match from:
+		GameEnums.GameStateType.MAIN_MENU:
+			return to in [GameEnums.GameStateType.GAME_SETUP, GameEnums.GameStateType.LOADING]
+		GameEnums.GameStateType.GAME_SETUP:
+			return to in [GameEnums.GameStateType.MAIN_MENU, GameEnums.GameStateType.LOADING]
+		GameEnums.GameStateType.LOADING:
+			return to in [GameEnums.GameStateType.PLAYING]
+		GameEnums.GameStateType.PLAYING:
+			return to in [GameEnums.GameStateType.PAUSED, GameEnums.GameStateType.BATTLE, GameEnums.GameStateType.GAME_OVER, GameEnums.GameStateType.MAIN_MENU]
+		GameEnums.GameStateType.PAUSED:
+			return to in [GameEnums.GameStateType.PLAYING, GameEnums.GameStateType.MAIN_MENU]
+		GameEnums.GameStateType.BATTLE:
+			return to in [GameEnums.GameStateType.PLAYING, GameEnums.GameStateType.GAME_OVER]
+		GameEnums.GameStateType.GAME_OVER:
+			return to in [GameEnums.GameStateType.MAIN_MENU, GameEnums.GameStateType.GAME_SETUP]
+	return false
+
+## Inicializa una nueva partida validando estrictamente los GameSettings, escenario y facción.
+## Rechaza explícitamente configuraciones inválidas notificando el error.
+func start_new_game(settings: GameSettings, scenario_data: ScenarioData, player_faction_data: FactionData) -> bool:
+	if settings == null or not settings.validate():
+		push_error("GameManager: Rechazo de configuración - GameSettings inválido o nulo.")
+		return false
+	
+	if scenario_data == null or not scenario_data.validate():
+		push_error("GameManager: Rechazo de configuración - ScenarioData inválido o nulo.")
+		return false
+	
+	if player_faction_data == null or not player_faction_data.validate():
+		push_error("GameManager: Rechazo de configuración - FactionData inválido o nulo.")
+		return false
+	
+	if not change_state(GameEnums.GameStateType.LOADING):
+		return false
+	
+	# Inicializar y poblar el estado de la partida
+	game_state.reset()
+	game_state.game_id = "game_%d" % Time.get_unix_time_from_system()
+	game_state.difficulty = settings.difficulty
+	game_state.current_scenario = scenario_data
+	game_state.player_faction = player_faction_data
+	game_state.active_faction_id = player_faction_data.id
+	
+	if not change_state(GameEnums.GameStateType.PLAYING):
+		return false
+	
+	EventBus.game_started.emit()
+	return true
+
+## Reinicia la partida actual restableciendo el GameState y volviendo al menú principal.
+func restart_game() -> void:
+	if game_state:
+		game_state.reset()
+	change_state(GameEnums.GameStateType.MAIN_MENU)
+
+## Finaliza la partida activa emitiendo el evento correspondiente.
+func end_game() -> void:
+	if current_state == GameEnums.GameStateType.PLAYING or current_state == GameEnums.GameStateType.BATTLE:
+		change_state(GameEnums.GameStateType.GAME_OVER)
+		EventBus.game_ended.emit()
