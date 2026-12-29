@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 _fennara_game_capture="*res://addons/fennara/runtime/game_capture_helper.gd"
 AiCopilot="*uid://ejea7cmsu5no"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+EventBus="*res://core/events/event_bus.gd"
 
 [display]
 

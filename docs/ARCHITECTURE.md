@@ -13,6 +13,9 @@
 - `res://ui/`: Componentes de interfaz de usuario.
 - `res://docs/`: Documentación técnica y seguimiento.
 
+## Autoloads Registrados
+- **`EventBus`** (`res://core/events/event_bus.gd`): Singleton global de señales para desacoplar completamente la lógica de negocio de los componentes de UI y sistemas independientes.
+
 ## Separación de Responsabilidades
 1. **Datos Estáticos:** Definidos mediante `Resource` (clases .gd que extienden `Resource` y archivos .tres). No se modifican en tiempo de ejecución.
 2. **Datos Dinámicos:** Gestionados por el `GameState`. Representan el estado actual de la partida.

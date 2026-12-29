@@ -2,8 +2,8 @@
 
 ## Módulo 1: Núcleo y Arquitectura Base
 - [x] **1.1 Estructura y Enumeraciones:** Creación de directorios base y estados globales.
-- [x] **1.2 EventBus Centralizado:** Sistema de señales global para desacoplamiento.
-- [x] **1.2 / 1.3 Modelos de Datos:** Creación de clases estáticas basadas en `Resource` (`FactionData`, `TerritoryData`, `ScenarioData`, `GameSettings`) con validaciones básicas en `res://data/models/`.
+- [x] **1.2 EventBus Centralizado:** Singleton global (`EventBus` en `res://core/events/event_bus.gd`) registrado y documentado en `docs/modules/M01_3_event_bus.md`.
+- [x] **1.3 Modelos de Datos:** Creación de clases estáticas basadas en `Resource` (`FactionData`, `TerritoryData`, `ScenarioData`, `GameSettings`) con validaciones básicas en `res://data/models/`.
 - [ ] **1.4 GameState:** Estructura para datos dinámicos de partida.
 - [ ] **1.5 GameManager:** Controlador de flujo y estados.
 - [ ] **1.6 Bootstrap:** Escena de inicialización técnica.
