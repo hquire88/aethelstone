@@ -7,4 +7,11 @@
 - [x] **1.4 GameState:** Implementación de la clase `GameState` (`res://core/state/game_state.gd`) para gestionar el estado dinámico y mutable de la partida separándolo de los datos estáticos, con método `reset()`. Documentado en `docs/modules/M01_4_game_state.md`.
 - [x] **1.5 GameManager:** Implementación del Singleton `GameManager` (`res://core/managers/game_manager.gd`) registrado como Autoload para coordinar el flujo global, validar `GameSettings`, gestionar la máquina de estados y controlar inicio/reinicio/fin de partida. Documentado en `docs/modules/M01_5_game_manager.md`.
 - [x] **1.6 Bootstrap:** Creación de la escena de inicialización técnica sin UI (`res://scenes/bootstrap/Bootstrap.tscn`) y su script (`bootstrap.gd`), verificando la existencia de `EventBus` y `GameManager`, configurando el estado inicial (`MAIN_MENU`) y reportando errores por el depurador. Documentado en `docs/modules/M01_6_bootstrap.md`.
-- [ ] **1.7 Unit Testing:** Pruebas de validación del núcleo.
+- [x] **1.7 Unit Testing:** Suite de 29 pruebas unitarias (`res://tests/test_module_1.gd`, clase `TestModule1`) que verifican inicialización de GameManager, creación de GameState, cambios válidos de estado, emisión de señales en EventBus, instanciación y validación de modelos de datos, reinicio de partida y rechazo de configuraciones inválidas. Documentado en `docs/modules/M01_7_unit_tests.md`.
+
+---
+
+## ✅ BLOQUE FUNCIONAL MÓDULO 1 — CERRADO
+
+**Todos los submódulos del Módulo 1 (1.1 → 1.7) han sido implementados, integrados y verificados.**  
+El núcleo y la arquitectura base de Aethelstone están operativos y cubiertos por pruebas unitarias.
