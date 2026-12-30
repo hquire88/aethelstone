@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://cylafr8cwa1dx"]
+
+[ext_resource type="Script" uid="uid://by44d34a5r7ct" path="res://scenes/menus/main_menu_bg_animator.gd" id="1_wlpbi"]
+
+[node name="MainMenu" type="Control" unique_id=1923737472]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Background" type="ColorRect" parent="." unique_id=688096526]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.08, 0.06, 0.04, 1)
+
+[node name="BgSceneLayer" type="Node2D" parent="." unique_id=232216963]
+script = ExtResource("1_wlpbi")
+
+[node name="TempleLayer" type="Node2D" parent="BgSceneLayer" unique_id=1530411760]
+position = Vector2(640, 650)
+
+[node name="TemplePlaceholder" type="Polygon2D" parent="BgSceneLayer/TempleLayer" unique_id=1625678088]
+color = Color(0.1, 0.13, 0.22, 0.82)
+polygon = PackedVector2Array(-520, 70, 520, 70, 520, -50, 320, -50, 320, -120, 210, -120, 210, -50, 110, -50, 110, -95, 0, -155, -110, -95, -110, -50, -210, -50, -210, -120, -320, -120, -320, -50, -520, -50)
+
+[node name="FogLayer" type="Node2D" parent="BgSceneLayer" unique_id=867743850]
+position = Vector2(640, 430)
+
+[node name="FogPlaceholder" type="Polygon2D" parent="BgSceneLayer/FogLayer" unique_id=307666586]
+color = Color(0.2, 0.14, 0.3, 0.22)
+polygon = PackedVector2Array(-640, -30, 640, -30, 640, 30, -640, 30)
+
+[node name="CrystalLayer" type="Node2D" parent="BgSceneLayer" unique_id=1202119174]
+position = Vector2(640, 95)
+
+[node name="CrystalPivot" type="Node2D" parent="BgSceneLayer/CrystalLayer" unique_id=581614335]
+
+[node name="CrystalGlow" type="Polygon2D" parent="BgSceneLayer/CrystalLayer/CrystalPivot" unique_id=1336451917]
+color = Color(0.38, 0.65, 1, 0.12)
+polygon = PackedVector2Array(0, -76, 62, 0, 0, 76, -62, 0)
+
+[node name="CrystalPlaceholder" type="Polygon2D" parent="BgSceneLayer/CrystalLayer/CrystalPivot" unique_id=564596725]
+color = Color(0.55, 0.82, 0.98, 0.9)
+polygon = PackedVector2Array(0, -48, 38, 0, 0, 48, -38, 0)
+
+[node name="RunesLayer" type="Node2D" parent="BgSceneLayer" unique_id=2109553755]
+position = Vector2(640, 95)
+
+[node name="RuneNW" type="Polygon2D" parent="BgSceneLayer/RunesLayer" unique_id=1439589102]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(-77.94228, -45)
+color = Color(0.9, 0.72, 0.28, 0.7)
+polygon = PackedVector2Array(8.314916, -3.444151, 8.314916, 3.444151, 3.444151, 8.314916, -3.444151, 8.314916, -8.314916, 3.444151, -8.314916, -3.444151, -3.444151, -8.314916, 3.444151, -8.314916)
+
+[node name="RuneN" type="Polygon2D" parent="BgSceneLayer/RunesLayer" unique_id=125899413]
+position = Vector2(-1.6532186e-14, -90)
+color = Color(0.9, 0.72, 0.28, 0.7)
+polygon = PackedVector2Array(8.314916, -3.444151, 8.314916, 3.444151, 3.444151, 8.314916, -3.444151, 8.314916, -8.314916, 3.444151, -8.314916, -3.444151, -3.444151, -8.314916, 3.444151, -8.314916)
+
+[node name="RuneNE" type="Polygon2D" parent="BgSceneLayer/RunesLayer" unique_id=134476746]
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(77.94228, -45)
+color = Color(0.9, 0.72, 0.28, 0.7)
+polygon = PackedVector2Array(8.314916, -3.444151, 8.314916, 3.444151, 3.444151, 8.314916, -3.444151, 8.314916, -8.314916, 3.444151, -8.314916, -3.444151, -3.444151, -8.314916, 3.444151, -8.314916)
+
+[node name="RuneW" type="Polygon2D" parent="BgSceneLayer/RunesLayer" unique_id=2110520794]
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(-90, 1.1021457e-14)
+color = Color(0.9, 0.72, 0.28, 0.7)
+polygon = PackedVector2Array(8.314916, -3.444151, 8.314916, 3.444151, 3.444151, 8.314916, -3.444151, 8.314916, -8.314916, 3.444151, -8.314916, -3.444151, -3.444151, -8.314916, 3.444151, -8.314916)
+
+[node name="SafeAreaMargin" type="MarginContainer" parent="." unique_id=822173285]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 64
+
+[node name="ContentColumn" type="VBoxContainer" parent="SafeAreaMargin" unique_id=1064357224]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="LogoSection" type="VBoxContainer" parent="SafeAreaMargin/ContentColumn" unique_id=1786286395]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="LogoPlaceholder" type="Label" parent="SafeAreaMargin/ContentColumn/LogoSection" unique_id=86790217]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 52
+text = "AETHELSTONE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TaglinePlaceholder" type="Label" parent="SafeAreaMargin/ContentColumn/LogoSection" unique_id=1159894984]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.65, 0.5, 1)
+theme_override_font_sizes/font_size = 20
+text = "Conquista. Diplomacia. Leyenda."
+horizontal_alignment = 1
+
+[node name="ButtonsSection" type="VBoxContainer" parent="SafeAreaMargin/ContentColumn" unique_id=1938430296]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnNuevaPartidaWrapper" type="MarginContainer" parent="SafeAreaMargin/ContentColumn/ButtonsSection" unique_id=1651379273]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="BtnNuevaPartida" type="Button" parent="SafeAreaMargin/ContentColumn/ButtonsSection/BtnNuevaPartidaWrapper" unique_id=1298097206]
+custom_minimum_size = Vector2(480, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Nueva Partida"
+
+[node name="BtnContinuarPartidaWrapper" type="MarginContainer" parent="SafeAreaMargin/ContentColumn/ButtonsSection" unique_id=484925939]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="BtnContinuarPartida" type="Button" parent="SafeAreaMargin/ContentColumn/ButtonsSection/BtnContinuarPartidaWrapper" unique_id=1207764048]
+custom_minimum_size = Vector2(480, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Continuar Partida"
+
+[node name="BtnOpcionesWrapper" type="MarginContainer" parent="SafeAreaMargin/ContentColumn/ButtonsSection" unique_id=1911866566]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="BtnOpciones" type="Button" parent="SafeAreaMargin/ContentColumn/ButtonsSection/BtnOpcionesWrapper" unique_id=142405856]
+custom_minimum_size = Vector2(480, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Opciones"
+
+[node name="BtnCreditosWrapper" type="MarginContainer" parent="SafeAreaMargin/ContentColumn/ButtonsSection" unique_id=257667494]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="BtnCreditos" type="Button" parent="SafeAreaMargin/ContentColumn/ButtonsSection/BtnCreditosWrapper" unique_id=1268668105]
+custom_minimum_size = Vector2(480, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Créditos"
+
+[node name="BtnSalirWrapper" type="MarginContainer" parent="SafeAreaMargin/ContentColumn/ButtonsSection" unique_id=1123348008]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="BtnSalir" type="Button" parent="SafeAreaMargin/ContentColumn/ButtonsSection/BtnSalirWrapper" unique_id=150687735]
+custom_minimum_size = Vector2(480, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Salir"
+
+[node name="VersionLabel" type="Label" parent="SafeAreaMargin/ContentColumn" unique_id=919734383]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.5, 0.45, 0.38, 0.7)
+theme_override_font_sizes/font_size = 14
+text = "v0.1.0-dev"
+horizontal_alignment = 2

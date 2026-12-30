@@ -15,3 +15,10 @@
 
 **Todos los submódulos del Módulo 1 (1.1 → 1.7) han sido implementados, integrados y verificados.**  
 El núcleo y la arquitectura base de Aethelstone están operativos y cubiertos por pruebas unitarias.
+
+---
+
+## Módulo 2: Interfaz de Usuario Base
+
+- [x] **1.8 Main Menu Layout:** Escena visual `res://scenes/menus/MainMenu.tscn` con jerarquía `Control → MarginContainer (SafeAreaMargin) → VBoxContainer → LogoSection + ButtonsSection`. Incluye fondo placeholder, logotipo placeholder (Label "AETHELSTONE"), tagline y 5 botones táctiles (Nueva Partida, Continuar Partida, Opciones, Créditos, Salir) con `custom_minimum_size` de 480×80 px y márgenes de safe area Android (48 px laterales, 64 px superior e inferior). Sin lógica de negocio conectada. Documentado en `docs/modules/M01_8_main_menu_layout.md`.
+- [x] **1.9 Aethelstone Visuals:** Composición visual por capas del fondo de `MainMenu.tscn`: silueta del templo Eldervale (inferior), banda de niebla semitransparente (media), cristal Aethelstone flotante con halo (superior, encima del logo) y 4 runas doradas en arco. Implementado con `Polygon2D` (sin texturas, color real garantizado en Android) y animaciones `Tween` en bucle: rotación del cristal (18 s/vuelta), levitación sinusoidal (±22 px, 4 s ciclo) y pulso de runas con desfases de fase. Script `res://scenes/menus/main_menu_bg_animator.gd` adjunto a `BgSceneLayer`. Documentado en `docs/modules/M01_9_aethelstone_visuals.md`.
