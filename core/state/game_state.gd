@@ -1,3 +1,4 @@
+# res://core/state/game_state.gd
 class_name GameState
 extends Node
 
@@ -7,7 +8,7 @@ extends Node
 # --- Campos dinámicos de partida ---
 var game_id: String = ""
 var current_scenario: ScenarioData = null
-var difficulty: String = "normal"
+var difficulty: GameEnums.DifficultyLevel = GameEnums.DifficultyLevel.NOBLE
 var player_faction: FactionData = null
 var current_turn: int = 1
 var active_faction_id: String = ""
@@ -24,7 +25,7 @@ var factions_runtime_data: Dictionary = {}
 func reset() -> void:
 	game_id = ""
 	current_scenario = null
-	difficulty = "normal"
+	difficulty = GameEnums.DifficultyLevel.NOBLE
 	player_faction = null
 	current_turn = 1
 	active_faction_id = ""

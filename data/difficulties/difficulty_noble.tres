@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3 uid="uid://mt76gscqktg4"]
+
+[ext_resource type="Script" uid="uid://dp4n13wp1iy1x" path="res://data/models/difficulty_profile.gd" id="1_fnyo4"]
+
+[resource]
+script = ExtResource("1_fnyo4")
+display_name = "Noble"
+description = "El equilibrio pensado para la experiencia completa. Todos los parámetros de IA y motor están en su valor base."
+pros = Array[String](["Equilibrio entre desafío y accesibilidad", "Experiencia de juego diseñada como referencia"])
+cons = Array[String](["Sin ventajas ni penalizaciones adicionales"])

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dr62hqdsenbfv"]
+
+[ext_resource type="Script" uid="uid://2ltv3tj4m7sx" path="res://scenes/menus/difficulty_select.gd" id="1_8q4rg"]
+
+[node name="DifficultySelect" type="Control" unique_id=2113523690]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8q4rg")
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=2002753171]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 64
+
+[node name="MainLayout" type="VBoxContainer" parent="SafeArea" unique_id=73826034]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="SafeArea/MainLayout" unique_id=1305982526]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Selecciona tu Dificultad"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="SafeArea/MainLayout" unique_id=270016709]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="CardApprentice" type="Button" parent="SafeArea/MainLayout/CardsRow" unique_id=559273423]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "🛡 Aprendiz"
+
+[node name="CardNoble" type="Button" parent="SafeArea/MainLayout/CardsRow" unique_id=971910381]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "⚔ Noble"
+
+[node name="CardConqueror" type="Button" parent="SafeArea/MainLayout/CardsRow" unique_id=1576747740]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "👑 Conquistador"
+
+[node name="DetailPanel" type="PanelContainer" parent="SafeArea/MainLayout" unique_id=1019798330]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DetailVBox" type="VBoxContainer" parent="SafeArea/MainLayout/DetailPanel" unique_id=1337554373]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DetailName" type="Label" parent="SafeArea/MainLayout/DetailPanel/DetailVBox" unique_id=217911020]
+layout_mode = 2
+text = "—"
+horizontal_alignment = 1
+
+[node name="DetailDescription" type="Label" parent="SafeArea/MainLayout/DetailPanel/DetailVBox" unique_id=1639735284]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="DetailPros" type="Label" parent="SafeArea/MainLayout/DetailPanel/DetailVBox" unique_id=399231316]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="DetailCons" type="Label" parent="SafeArea/MainLayout/DetailPanel/DetailVBox" unique_id=1141617283]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="BtnConfirm" type="Button" parent="SafeArea/MainLayout/DetailPanel/DetailVBox" unique_id=258706315]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Confirmar"
+
+[node name="BtnBack" type="Button" parent="SafeArea/MainLayout" unique_id=1853769769]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "← Volver"

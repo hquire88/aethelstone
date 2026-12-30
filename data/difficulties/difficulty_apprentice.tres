@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3 uid="uid://dtswalklssaaf"]
+
+[ext_resource type="Script" uid="uid://dp4n13wp1iy1x" path="res://data/models/difficulty_profile.gd" id="1_154nn"]
+
+[resource]
+script = ExtResource("1_154nn")
+id = 0
+display_name = "Aprendiz"
+description = "Modo accesible para aprender las mecánicas del juego. La IA es menos agresiva y el jugador recibe ventajas económicas."
+pros = Array[String](["IA menos agresiva", "Bonificación económica al jugador", "Menor frecuencia de ataques enemigos", "Umbral diplomático más flexible"])
+cons = Array[String](["Menor desafío estratégico", "Victorias menos satisfactorias"])
+enemy_aggression = 0.6
+attack_frequency = 0.6
+diplomacy_threshold = 0.7
+economic_bonus = 0.8
+recruitment_criteria = 0.7

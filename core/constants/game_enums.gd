@@ -12,3 +12,11 @@ enum GameStateType {
 	BATTLE,
 	GAME_OVER
 }
+
+## Define los niveles de dificultad disponibles en el juego.
+## APPRENTICE = modo fácil (Aprendiz), NOBLE = equilibrio base, CONQUEROR = modo difícil.
+enum DifficultyLevel {
+	APPRENTICE = 0,
+	NOBLE      = 1,
+	CONQUEROR  = 2
+}

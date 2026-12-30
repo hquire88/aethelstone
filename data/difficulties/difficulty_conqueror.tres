@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3 uid="uid://ciucrpes7r60y"]
+
+[ext_resource type="Script" uid="uid://dp4n13wp1iy1x" path="res://data/models/difficulty_profile.gd" id="1_i54gc"]
+
+[resource]
+script = ExtResource("1_i54gc")
+id = 2
+display_name = "Conquistador"
+description = "Para veteranos que buscan el máximo desafío. La IA es implacable, los recursos escasos y la diplomacia casi imposible."
+pros = Array[String](["Máximo desafío estratégico", "Victorias muy satisfactorias", "Rejugabilidad elevada"])
+cons = Array[String](["IA muy agresiva", "Penalización económica al jugador", "Diplomacia extremadamente difícil", "Reclutamiento enemigo acelerado"])
+enemy_aggression = 1.5
+attack_frequency = 1.5
+diplomacy_threshold = 1.4
+economic_bonus = 1.3
+recruitment_criteria = 1.4

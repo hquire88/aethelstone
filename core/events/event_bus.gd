@@ -9,6 +9,10 @@ signal game_started
 signal game_ended
 signal game_state_changed(new_state: GameEnums.GameStateType)
 
+# --- Eventos de Configuración de Partida ---
+## Emitida cuando el jugador confirma un nivel de dificultad en la pantalla de selección.
+signal difficulty_selected(difficulty_id: GameEnums.DifficultyLevel)
+
 # --- Eventos de Turno ---
 signal turn_started(turn_number: int)
 signal turn_ended(turn_number: int)

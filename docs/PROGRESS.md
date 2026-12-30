@@ -22,3 +22,13 @@ El núcleo y la arquitectura base de Aethelstone están operativos y cubiertos p
 
 - [x] **1.8 Main Menu Layout:** Escena visual `res://scenes/menus/MainMenu.tscn` con jerarquía `Control → MarginContainer (SafeAreaMargin) → VBoxContainer → LogoSection + ButtonsSection`. Incluye fondo placeholder, logotipo placeholder (Label "AETHELSTONE"), tagline y 5 botones táctiles (Nueva Partida, Continuar Partida, Opciones, Créditos, Salir) con `custom_minimum_size` de 480×80 px y márgenes de safe area Android (48 px laterales, 64 px superior e inferior). Sin lógica de negocio conectada. Documentado en `docs/modules/M01_8_main_menu_layout.md`.
 - [x] **1.9 Aethelstone Visuals:** Composición visual por capas del fondo de `MainMenu.tscn`: silueta del templo Eldervale (inferior), banda de niebla semitransparente (media), cristal Aethelstone flotante con halo (superior, encima del logo) y 4 runas doradas en arco. Implementado con `Polygon2D` (sin texturas, color real garantizado en Android) y animaciones `Tween` en bucle: rotación del cristal (18 s/vuelta), levitación sinusoidal (±22 px, 4 s ciclo) y pulso de runas con desfases de fase. Script `res://scenes/menus/main_menu_bg_animator.gd` adjunto a `BgSceneLayer`. Documentado en `docs/modules/M01_9_aethelstone_visuals.md`.
+- [x] **2.1 Selección de Dificultad:** Enumeración `DifficultyLevel` (APPRENTICE, NOBLE, CONQUEROR) en `GameEnums`. Recurso estático `DifficultyProfile` (`res://data/models/difficulty_profile.gd`) con 9 parámetros de IA y motor. Tres archivos `.tres` editables desde el Inspector (`res://data/difficulties/`). `GameSettings` y `GameState` actualizados para usar `DifficultyLevel` en lugar de `String`. `GameManager` ampliado con `select_difficulty()` y `get_active_difficulty_profile()`. Señal `difficulty_selected` añadida a `EventBus`. Escena `res://scenes/menus/DifficultySelect.tscn` con 3 tarjetas seleccionables, panel de detalle (nombre, descripción, pros, contras) y botones Confirmar/Volver. Sin lógica de IA, economía ni combate. Documentado en `docs/modules/M02_difficulty_selection.md`.
+
+---
+
+## ✅ BLOQUE FUNCIONAL MÓDULO 2 — CERRADO
+
+**El Módulo 2 (submódulo 2.1) ha sido implementado e integrado.**  
+La selección de dificultad está operativa: modelo de datos, integración con el núcleo (GameManager, GameState, EventBus) y UI básica funcional.
+
+---
