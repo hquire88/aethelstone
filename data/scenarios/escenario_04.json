@@ -1,0 +1,39 @@
+{
+  "id": "escenario_04",
+  "order_index": 4,
+  "display_name": "El Ocaso de los Reinos",
+  "description": "Última configuración política. Nuevos contendientes y un conflicto avanzado amenazan con destruir Eldervale.",
+  "start_date": {
+    "year": 1310,
+    "month": 12,
+    "season": "Winter"
+  },
+  "political_situation": "Guerra total. Las fronteras se desdibujan bajo el peso de las legiones.",
+  "active_faction_ids": ["faction_aurelius", "faction_valerius", "faction_vanguard"],
+  "provinces_setup": [
+    {
+      "province_id": "prov_central",
+      "owner_faction_id": "faction_aurelius",
+      "governor_id": "char_aurelius_rex",
+      "resources": {"gold": 50, "grain": 10},
+      "troops": 800,
+      "relic_ids": ["relic_scepter"]
+    }
+  ],
+  "characters_setup": [
+    {
+      "character_id": "char_aurelius_rex",
+      "faction_id": "faction_aurelius",
+      "province_id": "prov_central",
+      "role": "LEADER"
+    }
+  ],
+  "diplomatic_relations": [
+    {
+      "faction_a": "faction_aurelius",
+      "faction_b": "faction_valerius",
+      "relation_level": -100,
+      "status": "WAR"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "escenario_03",
+  "order_index": 3,
+  "display_name": "Consolidación de Potencias",
+  "description": "Consolidación de nuevas potencias. Cambios de protagonistas y alianzas inquebrantables definen esta era.",
+  "start_date": {
+    "year": 1285,
+    "month": 6,
+    "season": "Summer"
+  },
+  "political_situation": "La Hegemonía de Eldervale parece estable, pero el descontento popular crece.",
+  "active_faction_ids": ["faction_scipio", "faction_octavia", "faction_aurelius"],
+  "provinces_setup": [
+    {
+      "province_id": "prov_central",
+      "owner_faction_id": "faction_scipio",
+      "governor_id": "char_scipio_magnus",
+      "resources": {"gold": 300, "grain": 100},
+      "troops": 500,
+      "relic_ids": ["relic_crown"]
+    }
+  ],
+  "characters_setup": [
+    {
+      "character_id": "char_scipio_magnus",
+      "faction_id": "faction_scipio",
+      "province_id": "prov_central",
+      "role": "LEADER"
+    }
+  ],
+  "diplomatic_relations": [
+    {
+      "faction_a": "faction_scipio",
+      "faction_b": "faction_octavia",
+      "relation_level": 80,
+      "status": "ALLIED"
+    }
+  ]
+}

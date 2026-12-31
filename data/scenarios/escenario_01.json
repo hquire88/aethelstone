@@ -1,0 +1,39 @@
+{
+  "id": "escenario_01",
+  "order_index": 1,
+  "display_name": "El Amanecer de Eldervale",
+  "description": "Primera distribución política. Las familias originales luchan por el control de las tierras fértiles tras el Gran Pacto.",
+  "start_date": {
+    "year": 1240,
+    "month": 3,
+    "season": "Spring"
+  },
+  "political_situation": "Tensión creciente entre las casas del norte y del sur.",
+  "active_faction_ids": ["faction_valerius", "faction_drusus", "faction_octavia"],
+  "provinces_setup": [
+    {
+      "province_id": "prov_central",
+      "owner_faction_id": "faction_valerius",
+      "governor_id": "char_valerius_senior",
+      "resources": {"gold": 100, "grain": 50},
+      "troops": 200,
+      "relic_ids": []
+    }
+  ],
+  "characters_setup": [
+    {
+      "character_id": "char_valerius_senior",
+      "faction_id": "faction_valerius",
+      "province_id": "prov_central",
+      "role": "LEADER"
+    }
+  ],
+  "diplomatic_relations": [
+    {
+      "faction_a": "faction_valerius",
+      "faction_b": "faction_drusus",
+      "relation_level": 0,
+      "status": "NEUTRAL"
+    }
+  ]
+}

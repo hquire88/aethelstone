@@ -13,6 +13,9 @@ signal game_state_changed(new_state: GameEnums.GameStateType)
 ## Emitida cuando el jugador confirma un nivel de dificultad en la pantalla de selección.
 signal difficulty_selected(difficulty_id: GameEnums.DifficultyLevel)
 
+## Emitida cuando el jugador confirma un escenario histórico.
+signal scenario_selected(scenario_id: String)
+
 # --- Eventos de Turno ---
 signal turn_started(turn_number: int)
 signal turn_ended(turn_number: int)

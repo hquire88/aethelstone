@@ -32,3 +32,19 @@ El núcleo y la arquitectura base de Aethelstone están operativos y cubiertos p
 La selección de dificultad está operativa: modelo de datos, integración con el núcleo (GameManager, GameState, EventBus) y UI básica funcional.
 
 ---
+
+## Módulo 3: Escenarios Históricos
+- [x] **3.1 Modelo de Datos Extendido:** `ScenarioData` actualizado con soporte para provincias, personajes y diplomacia inicial.
+- [x] **3.2 Definición de Escenarios (JSON):** Creación de 4 escenarios base (`escenario_01.json` a `escenario_04.json`) con esquemas completos y validables.
+- [x] **3.3 ScenarioLoader:** Servicio estático para listar y cargar escenarios dinámicamente desde el sistema de archivos.
+- [x] **3.4 Integración en GameManager:** Métodos `select_scenario()` y `get_active_scenario()` implementados. Señal `scenario_selected` añadida al `EventBus`.
+- [x] **3.5 UI de Selección de Escenario:** Escena `res://scenes/menus/ScenarioSelect.tscn` funcional con lista dinámica y panel de detalles técnicos. Documentado en `docs/modules/M03_historical_scenarios.md`.
+
+---
+
+## ✅ BLOQUE FUNCIONAL MÓDULO 3 — CERRADO
+
+**El Módulo 3 ha sido implementado e integrado.**  
+La infraestructura de escenarios históricos está lista, permitiendo la carga de configuraciones políticas y territoriales complejas desde JSON.
+
+---

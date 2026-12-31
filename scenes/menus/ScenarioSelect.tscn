@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cxttxu6ii7rfw"]
+
+[ext_resource type="Script" uid="uid://dqlmv7qtij8oi" path="res://scenes/menus/scenario_select.gd" id="1_ac0b1"]
+
+[node name="ScenarioSelect" type="Control" unique_id=1879265692]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ac0b1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1475264149]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=333868299]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 64
+
+[node name="MainLayout" type="VBoxContainer" parent="SafeArea" unique_id=465245125]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="Title" type="Label" parent="SafeArea/MainLayout" unique_id=1793085962]
+layout_mode = 2
+text = "SELECCIONAR ESCENARIO"
+horizontal_alignment = 1
+
+[node name="ContentH" type="HBoxContainer" parent="SafeArea/MainLayout" unique_id=1629168955]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 48
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SafeArea/MainLayout/ContentH" unique_id=2116133384]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScenarioGrid" type="GridContainer" parent="SafeArea/MainLayout/ContentH/ScrollContainer" unique_id=19446553]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailPanel" type="Panel" parent="SafeArea/MainLayout/ContentH" unique_id=429402114]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="@MarginContainer@44391" type="MarginContainer" parent="SafeArea/MainLayout/ContentH/DetailPanel" unique_id=87155437]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="DetailVBox" type="VBoxContainer" parent="SafeArea/MainLayout/ContentH/DetailPanel/@MarginContainer@44391" unique_id=366696891]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ScenarioName" type="Label" parent="SafeArea/MainLayout/ContentH/DetailPanel/@MarginContainer@44391/DetailVBox" unique_id=1711831515]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 40)
+layout_mode = 2
+text = "Selecciona un escenario"
+autowrap_mode = 3
+
+[node name="ScenarioDate" type="Label" parent="SafeArea/MainLayout/ContentH/DetailPanel/@MarginContainer@44391/DetailVBox" unique_id=1143541512]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScenarioSituation" type="Label" parent="SafeArea/MainLayout/ContentH/DetailPanel/@MarginContainer@44391/DetailVBox" unique_id=275543879]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+
+[node name="ScenarioFactions" type="Label" parent="SafeArea/MainLayout/ContentH/DetailPanel/@MarginContainer@44391/DetailVBox" unique_id=1981986814]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BtnConfirm" type="Button" parent="SafeArea/MainLayout/ContentH/DetailPanel/@MarginContainer@44391/DetailVBox" unique_id=831452374]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "CONFIRMAR"
+
+[node name="BtnBack" type="Button" parent="SafeArea/MainLayout" unique_id=637008750]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VOLVER"

@@ -9,6 +9,8 @@ var current_state: GameEnums.GameStateType = GameEnums.GameStateType.MAIN_MENU
 
 ## Perfil de dificultad activo. Se asigna desde DifficultySelect y se consulta por IA, economía y diplomacia.
 var _active_difficulty_profile: DifficultyProfile = null
+## Escenario activo cargado.
+var _active_scenario: ScenarioData = null
 
 func _ready() -> void:
 	game_state = GameState.new()
@@ -71,6 +73,27 @@ func select_difficulty(profile: DifficultyProfile) -> bool:
 ## Puede ser null si todavía no se ha seleccionado dificultad.
 func get_active_difficulty_profile() -> DifficultyProfile:
 	return _active_difficulty_profile
+
+# ---------------------------------------------------------------------------
+# Escenarios
+# ---------------------------------------------------------------------------
+
+## Selecciona y carga el escenario activo.
+## Actualiza game_state.current_scenario y emite EventBus.scenario_selected.
+func select_scenario(scenario_id: String) -> bool:
+	var scenario := ScenarioLoader.load_scenario(scenario_id)
+	if scenario == null:
+		push_error("GameManager: Fallo al cargar escenario %s" % scenario_id)
+		return false
+	
+	_active_scenario = scenario
+	game_state.current_scenario = scenario
+	EventBus.scenario_selected.emit(scenario_id)
+	return true
+
+## Devuelve el escenario activo cargado.
+func get_active_scenario() -> ScenarioData:
+	return _active_scenario
 
 # ---------------------------------------------------------------------------
 # Flujo de partida

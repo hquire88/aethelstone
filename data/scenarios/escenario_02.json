@@ -1,0 +1,39 @@
+{
+  "id": "escenario_02",
+  "order_index": 2,
+  "display_name": "Sombras sobre el Trono",
+  "description": "Nuevas familias emergen. Primeras desapariciones y redistribución territorial tras la Guerra de la Sal.",
+  "start_date": {
+    "year": 1265,
+    "month": 9,
+    "season": "Autumn"
+  },
+  "political_situation": "Inestabilidad tras el asesinato del Gran Archon.",
+  "active_faction_ids": ["faction_valerius", "faction_drusus", "faction_scipio"],
+  "provinces_setup": [
+    {
+      "province_id": "prov_central",
+      "owner_faction_id": "faction_drusus",
+      "governor_id": "char_drusus_the_young",
+      "resources": {"gold": 150, "grain": 30},
+      "troops": 250,
+      "relic_ids": []
+    }
+  ],
+  "characters_setup": [
+    {
+      "character_id": "char_drusus_the_young",
+      "faction_id": "faction_drusus",
+      "province_id": "prov_central",
+      "role": "LEADER"
+    }
+  ],
+  "diplomatic_relations": [
+    {
+      "faction_a": "faction_valerius",
+      "faction_b": "faction_drusus",
+      "relation_level": -50,
+      "status": "HOSTILE"
+    }
+  ]
+}
